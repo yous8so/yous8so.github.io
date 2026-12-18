@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ff154cnm免费_免费资源站点导航_精选工具与资讯入口</title>
+<meta name="description" content="ff154cnm免费站提供免费资源导航、实用工具入口与行业资讯解析，内容持续更新，帮你在信息海洋中快速找到可靠的免费资源与使用指南。">
+<meta name="keywords" content="ff154cnm免费,免费资源导航,免费工具入口,免费资料站,资源聚合">
+<link rel="canonical" href="https://www.ff154cnm-free.example/">
+<meta property="og:title" content="ff154cnm免费_免费资源站点导航_精选工具与资讯入口">
+<meta property="og:description" content="ff154cnm免费站提供免费资源导航、实用工具入口与行业资讯解析，内容持续更新。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-dark:#154263;
+  --brand-light:#e6f0f7;
+  --accent:#e0703a;
+  --accent-light:#fdf1ea;
+  --ink:#1d2733;
+  --ink-soft:#4a5866;
+  --line:#d8e1e8;
+  --bg:#f5f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(31,95,139,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:1.1rem;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{font-weight:600;font-size:.95rem;padding:.35rem .2rem;border-bottom:2px solid transparent;color:var(--ink-soft)}
+nav.main a:hover,nav.main a:focus-visible{color:var(--brand);border-bottom-color:var(--accent);text-decoration:none}
+.menu-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.95rem;cursor:pointer;font-weight:600;
+}
+.search-box{display:flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.25rem .25rem .25rem .9rem;background:#fff;max-width:100%}
+.search-box input{border:0;outline:0;font-size:.95rem;padding:.35rem 0;width:12rem;color:var(--ink);font-family:inherit;background:transparent}
+.search-box button{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:.42rem .9rem;font-size:.9rem;cursor:pointer;font-weight:600}
+.search-box button:hover{background:#c85e2c}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#1f5f8b 0%,#2c7aa8 55%,#3d9bc4 100%);
+  color:#fff;padding:4.2rem 0 3.4rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-30%;width:44vw;height:44vw;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),transparent 65%);
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:2.3rem;line-height:1.3;margin:0 0 .9rem;font-weight:800}
+.hero p.lead{font-size:1.05rem;margin:0 0 1.5rem;color:#e8f4fb;max-width:38em}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:2px solid transparent;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#fff;color:var(--brand-dark);text-decoration:none}
+.btn-ghost{border-color:#fff;color:#fff;background:transparent}
+.btn-ghost:hover{background:#fff;color:var(--brand-dark);text-decoration:none}
+.hero-art{border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+.hero-stats div{font-size:.85rem;color:#d7ebf7}
+.hero-stats strong{display:block;font-size:1.45rem;color:#fff}
+
+/* sections */
+section{padding:3.4rem 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{max-width:52rem;margin-bottom:2rem}
+.sec-head h2{font-size:1.75rem;margin:0 0 .6rem;color:var(--brand-dark);font-weight:800}
+.sec-head p{margin:0;color:var(--ink-soft)}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--accent);margin-bottom:.5rem}
+
+/* cards grid */
+.grid{display:grid;gap:1.4rem}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand)}
+.card h3{font-size:1.12rem;margin:.6rem 0 .5rem;color:var(--brand-dark)}
+.card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;
+  background:var(--brand-light);color:var(--brand-dark);
+}
+.tag.hot{background:var(--accent-light);color:#a2451b}
+
+/* filter chips */
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.4rem 1rem;font-size:.9rem;cursor:pointer;font-family:inherit;font-weight:600;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* list feature */
+.feature-list{display:grid;gap:1.2rem;grid-template-columns:repeat(2,1fr)}
+.feature{
+  display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+}
+.feature .num{
+  flex:0 0 auto;width:2.6rem;height:2.6rem;border-radius:12px;background:var(--brand-light);
+  color:var(--brand-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.05rem;
+}
+.feature h3{margin:0 0 .35rem;font-size:1.05rem;color:var(--brand-dark)}
+.feature p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+
+/* article / news */
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;display:grid;
+  grid-template-columns:auto 1fr;gap:1rem;
+}
+.date-badge{
+  width:3.6rem;text-align:center;background:var(--brand-light);border-radius:12px;padding:.5rem .2rem;color:var(--brand-dark);
+}
+.date-badge .d{display:block;font-size:1.3rem;font-weight:800;line-height:1}
+.date-badge .m{font-size:.75rem}
+.news-item h3{margin:0 0 .4rem;font-size:1.08rem;color:var(--brand-dark)}
+.news-item p{margin:0;color:var(--ink-soft);font-size:.93rem}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.9rem;align-items:center}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.3rem .85rem;font-size:.85rem;
+  cursor:pointer;color:var(--ink-soft);font-family:inherit;font-weight:600;transition:.2s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.liked{background:#ffe9ef;border-color:#e0708f;color:#b02e52}
+.mini-btn.saved{background:#e9f7ee;border-color:#59a97a;color:#22683f}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem .8rem}
+.stat strong{display:block;font-size:1.8rem;color:var(--brand);font-weight:800}
+.stat span{font-size:.88rem;color:var(--ink-soft)}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.2rem;font-size:1rem;font-weight:700;
+  color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .ic{color:var(--accent);font-weight:800;transition:transform .25s;flex:0 0 auto}
+.faq-item.open .ic{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+
+/* cta */
+.cta{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand));color:#fff;border-radius:var(--radius);
+  padding:2.4rem;display:grid;grid-template-columns:1fr auto;gap:1.6rem;align-items:center;
+}
+.cta h2{margin:0 0 .5rem;font-size:1.5rem}
+.cta p{margin:0;color:#d9ecf7}
+
+/* footer */
+footer.site{background:#12283a;color:#c2d2de;padding:2.6rem 0 1.4rem;font-size:.92rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+footer.site h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.45rem}
+footer.site a{color:#a9c4d6}
+footer.site a:hover{color:#fff}
+.copy{border-top:1px solid #24455d;margin-top:1.8rem;padding-top:1rem;text-align:center;font-size:.85rem;color:#8fa8ba}
+
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+  padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:300;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#topBtn{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:.3s;z-index:200;
+}
+#topBtn.show{opacity:1;pointer-events:auto}
+#topBtn:hover{background:var(--accent)}
+
+/* media */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-art{order:-1;max-width:560px}
+  .cols-3{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:.98rem}
+  .menu-toggle{display:inline-block}
+  nav.main{flex-basis:100%;margin-left:0;display:none;order:3}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem;padding:.6rem 0;border-top:1px solid var(--line)}
+  nav.main a{display:block;padding:.6rem .2rem}
+  .search-box{order:2;margin-left:auto}
+  .search-box input{width:7.5rem}
+  .hero{padding:2.6rem 0 2.4rem}
+  .hero h1{font-size:1.7rem}
+  .cols-3,.cols-2,.feature-list{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr;padding:1.6rem}
+  .foot-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"ff154cnm免费",
+  "url":"https://www.ff154cnm-free.example/",
+  "description":"ff154cnm免费站提供免费资源导航、实用工具入口与行业资讯解析。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"ff154cnm免费",
+    "url":"https://www.ff154cnm-free.example/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.ff154cnm-free.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="ff154cnm免费 首页"><span class="dot"></span>ff154cnm免费</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#resources">免费资源</a></li>
+        <li><a href="#guides">使用指南</a></li>
+        <li><a href="#news">最新资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">关于我们</a></li>
+      </ul>
+    </nav>
+    <form class="search-box" id="searchForm" role="search" aria-label="站内搜索">
+      <input type="search" id="q" placeholder="搜索资源、工具或资讯" aria-label="搜索关键词">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">免费资源 · 长期维护</span>
+      <h1>ff154cnm免费：精选免费资源与实用工具入口</h1>
+      <p class="lead">在信息过载的时代，找到真正可用的免费资源并不容易。ff154cnm免费专注于整理、验证并持续更新免费工具、学习资料与行业资讯，让每一次点击都更省时间、更放心。</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#resources">浏览免费资源</a>
+        <a class="btn btn-ghost" href="#guides">查看使用指南</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>320+</strong>已收录免费资源</div>
+        <div><strong>18</strong>细分资源分类</div>
+        <div><strong>每周</strong>内容更新频率</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="ff154cnm免费站点展示的免费资源与工具入口界面" width="900" height="600" loading="eager">
+    </div>
+  </div>
+</section>
+
+<main id="main">
+
+<section id="resources">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">核心资源</span>
+      <h2>ff154cnm免费资源导航</h2>
+      <p>我们把长期验证有效的免费资源按用途归类，覆盖学习、创作、开发与日常效率。所有条目均标注适用场景与使用提示，便于快速筛选。</p>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="资源分类筛选">
+      <button class="chip active" data-cat="all">全部</button>
+      <button class="chip" data-cat="study">学习资料</button>
+      <button class="chip" data-cat="create">创作工具</button>
+      <button class="chip" data-cat="dev">开发资源</button>
+      <button class="chip" data-cat="daily">生活效率</button>
+    </div>
+    <div class="grid cols-3" id="cardGrid">
+      <article class="card" data-cat="study">
+        <span class="tag">学习资料</span>
+        <h3>公开课程资源合集</h3>
+        <p>汇总多平台免费的公开课与讲义，涵盖设计与编程方向，适合自学入门阶段建立系统知识框架，附学习顺序建议。</p>
+      </article>
+      <article class="card" data-cat="create">
+        <span class="tag hot">创作工具</span>
+        <h3>免费设计素材库</h3>
+        <p>收录可商用授权的图标、插画与版式参考，帮助设计师和内容创作者在预算有限时完成完整视觉方案。</p>
+      </article>
+      <article class="card" data-cat="dev">
+        <span class="tag">开发资源</span>
+        <h3>前端代码片段集合</h3>
+        <p>整理常用的响应式布局、表单校验与动效实现片段，均配注释说明，可直接参考并快速应用到实际项目中。</p>
+      </article>
+      <article class="card" data-cat="daily">
+        <span class="tag">生活效率</span>
+        <h3>在线文档与笔记工具</h3>
+        <p>精选支持协同编辑的免费在线文档工具，适合个人知识管理和团队轻量协作，附免费额度与使用建议。</p>
+      </article>
+      <article class="card" data-cat="study">
+        <span class="tag">学习资料</span>
+        <h3>行业研究报告入口</h3>
+        <p>汇集各行业公开发布的年度报告与白皮书，为从业者提供了解市场趋势与数据结构的第一手参考来源。</p>
+      </article>
+      <article class="card" data-cat="create">
+        <span class="tag hot">创作工具</span>
+        <h3>图片压缩与格式转换</h3>
+        <p>整理支持本地处理的免费图像工具，压缩后画质损失可控，适合网站图片优化与办公文档体积缩减。</p>
+      </article>
+      <article class="card" data-cat="dev">
+        <span class="tag">开发资源</span>
+        <h3>接口调试与测试工具</h3>
+        <p>包含多种轻量级接口调试方案，支持请求构造、返回对比与团队共享，帮助开发者高效定位问题。</p>
+      </article>
+      <article class="card" data-cat="daily">
+        <span class="tag">生活效率</span>
+        <h3>日程与待办管理工具</h3>
+        <p>收录跨平台待办应用，支持标签分类与提醒设置，适合学生和职场人建立稳定的个人时间管理习惯。</p>
+      </article>
+      <article class="card" data-cat="dev">
+        <span class="tag hot">开发资源</span>
+        <h3>网站性能检测清单</h3>
+        <p>提供一份可执行的性能优化检查清单，从图片压缩、缓存策略到脚本加载顺序，逐项给出改进方向。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">使用指南</span>
+      <h2>如何高效使用 ff154cnm免费资源</h2>
+      <p>免费资源的关键不在于数量，而在于能否稳定地为你所用。以下四步方法帮助你把导航页变成真正提高效率的工作台。</p>
+    </div>
+    <div class="feature-list">
+      <div class="feature">
+        <div class="num">1</div>
+        <div>
+          <h3>先明确使用场景</h3>
+          <p>在打开资源列表前，先想清楚你要解决的具体问题：是找素材、找教程，还是找协作工具。场景越具体，筛选越快，也越不容易被无关信息干扰。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="num">2</div>
+        <div>
+          <h3>关注授权与免费额度</h3>
+          <p>免费资源往往带有使用条款或额度限制。建议先确认是否可商用、是否需要署名、是否限制并发或存储容量，避免在项目中途遇到意外成本。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="num">3</div>
+        <div>
+          <h3>建立个人常用清单</h3>
+          <p>把高频使用的资源收藏到浏览器书签或笔记中，并记录使用心得分档。这样下次遇到同类需求时，可以直接复用已验证的选择。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="num">4</div>
+        <div>
+          <h3>定期回访检查可用性</h3>
+          <p>免费站点的服务状态会随时间变化。建议每隔一段时间回访常用入口，确认链接有效、功能未受限，同时留意是否有更合适的替代方案。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">动态更新</span>
+      <h2>ff154cnm免费最新资讯与点评</h2>
+      <p>资源生态变化很快，我们持续跟踪免费工具的版本更新、授权调整与使用体验变化，并以简洁点评的形式呈现。</p>
+    </div>
+    <div class="grid cols-2" id="newsList">
+      <article class="news-item" data-key="图片 压缩 工具 更新 素材">
+        <div class="date-badge"><span class="d">02</span><span class="m">12月</span></div>
+        <div>
+          <h3>免费素材库授权条款更新，商用范围更清晰</h3>
+          <p>多家素材平台近期统一了授权说明格式，把可商用范围与署名要求写在醒目位置。对于依赖免费素材的创作者来说，这减少了误用风险，也降低了沟通成本。</p>
+          <div class="actions">
+            <button class="mini-btn like" data-count="128">👍 有用 128</button>
+            <button class="mini-btn save">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="news-item" data-key="前端 性能 优化 清单 开发">
+        <div class="date-badge"><span class="d">28</span><span class="m">11月</span></div>
+        <div>
+          <h3>网站性能优化清单新增图片与缓存条目</h3>
+          <p>新版清单把响应式图片与缓存策略列为优先项，强调在移动端优先的访问环境下，控制图片体积往往比压缩脚本更能带来直观体验提升。</p>
+          <div class="actions">
+            <button class="mini-btn like" data-count="96">👍 有用 96</button>
+            <button class="mini-btn save">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="news-item" data-key="在线文档 协作 工具 效率">
+        <div class="date-badge"><span class="d">21</span><span class="m">11月</span></div>
+        <div>
+          <h3>轻量协作文档工具对比：免费额度更实用</h3>
+          <p>我们对几款主流在线文档工具的免费档做了实测，从成员数量、历史版本与导出能力三个维度比较，结果表明多数团队在免费档内即可完成日常协作。</p>
+          <div class="actions">
+            <button class="mini-btn like" data-count="74">👍 有用 74</button>
+            <button class="mini-btn save">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="news-item" data-key="学习 资料 公开课 报告">
+        <div class="date-badge"><span class="d">14</span><span class="m">11月</span></div>
+        <div>
+          <h3>年度行业报告集中发布，免费下载入口增多</h3>
+          <p>随着年底临近，多家机构的年度报告陆续公开。报告通常包含市场规模、用户行为与趋势判断，适合作为理解行业变化的参考材料，阅读时建议先看目录再精读结论部分。</p>
+          <div class="actions">
+            <button class="mini-btn like" data-count="88">👍 有用 88</button>
+            <button class="mini-btn save">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><strong>320+</strong><span>核验通过的资源条目</span></div>
+      <div class="stat"><strong>18</strong><span>细分用途分类</span></div>
+      <div class="stat"><strong>7天</strong><span>平均回访检查周期</span></div>
+      <div class="stat"><strong>100%</strong><span>标注授权与使用提示</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">常见问题</span>
+      <h2>关于 ff154cnm免费的常见疑问</h2>
+      <p>以下整理了访客最常提出的问题，涵盖资源收录标准、更新节奏与使用注意事项。</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button">这些免费资源真的可以长期使用吗？<span class="ic">+</span></button>
+        <div class="faq-a">我们在收录时会优先选择服务稳定、有明确运营主体的资源，并定期回访检查。但免费服务的策略可能调整，建议将重要资料备份到本地，并关注页面的更新提示。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">资源多久更新一次？<span class="ic">+</span></button>
+        <div class="faq-a">资源列表和资讯内容保持每周更新节奏，新增或下线条目会同步调整分类标签，方便你快速识别最新变化。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">如何判断某个免费资源是否适合自己？<span class="ic">+</span></button>
+        <div class="faq-a">建议先看资源标注的适用场景与免费额度说明，再结合自己的实际需求做小范围试用。大多数工具都提供基础免费档，先验证再决定是否深入使用更稳妥。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">可以推荐我们发现的优质免费资源吗？<span class="ic">+</span></button>
+        <div class="faq-a">欢迎通过页面底部的联系入口提交资源线索。我们会核实其可用性、授权条款与内容质量，确认符合收录标准后再纳入导航列表。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>把 ff154cnm免费 设为常用入口</h2>
+        <p>收藏本页，随时查看最新整理的免费资源与使用指南。资源有更新，我们会在资讯区第一时间说明。</p>
+      </div>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="shareBtn">复制本页链接</button>
+        <a class="btn btn-ghost" href="#top">回到顶部</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <h3>ff154cnm免费</h3>
+      <p>专注于整理与验证可用的免费资源，覆盖学习、创作、开发与生活效率等方向，帮助访客用更少的时间找到更合适的工具与资料。</p>
+    </div>
+    <div>
+      <h3>快捷入口</h3>
+      <ul>
+        <li><a href="#resources">免费资源导航</a></li>
+        <li><a href="#guides">使用指南</a></li>
+        <li><a href="#news">最新资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>分类推荐</h3>
+      <ul>
+        <li><a href="#resources">学习资料合集</a></li>
+        <li><a href="#resources">创作素材工具</a></li>
+        <li><a href="#resources">开发调试资源</a></li>
+        <li><a href="#resources">生活效率工具</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copy">© 2026 ff154cnm免费 · 内容持续更新 · 资源信息以实际访问为准</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="topBtn" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var toggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 分类筛选
+  var chips=document.querySelectorAll('#chips .chip');
+  var cards=document.querySelectorAll('#cardGrid .card');
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active')});
+      c.classList.add('active');
+      var cat=c.dataset.cat;
+      cards.forEach(function(card){
+        var show=(cat==='all'||card.dataset.cat===cat);
+        card.style.display=show?'':'none';
+      });
+    });
+  });
+
+  // 点赞 / 收藏 状态切换
+  document.querySelectorAll('.like').forEach(function(btn){
+    var base=parseInt(btn.dataset.count,10);
+    btn.addEventListener('click',function(){
+      var liked=btn.classList.toggle('liked');
+      btn.textContent = liked ? ('👍 已点赞 '+(base+1)) : ('👍 有用 '+base);
+    });
+  });
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var isOpen=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',isOpen?'true':'false');
+    });
+  });
+
+  // Toast
+  var toast=document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show')},2200);
+  }
+
+  // 复制链接
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板')},function(){showToast('复制失败，请手动复制地址栏链接')});
+    }else{
+      showToast('当前环境不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  // 搜索前端过滤
+  var form=document.getElementById('searchForm');
+  var input=document.getElementById('q');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var kw=input.value.trim().toLowerCase();
+    if(!kw){showToast('请输入要搜索的关键词');return;}
+    var news=document.querySelectorAll('#newsList .news-item');
+    var hit=0;
+    news.forEach(function(n){
+      var text=(n.textContent+(n.dataset.key||'')).toLowerCase();
+      var match=text.indexOf(kw)>-1;
+      n.style.display=match?'':'none';
+      if(match)hit++;
+    });
+    showToast(hit?('找到 '+hit+' 条相关资讯'):'暂无完全匹配的资讯，可换个关键词试试');
+  });
+
+  // 回到顶部
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){topBtn.classList.add('show')}else{topBtn.classList.remove('show')}
+  });
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
