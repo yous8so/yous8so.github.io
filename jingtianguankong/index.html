@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>景天管控平台_设备联网智能管控_工业安全管控系统</title>
+<meta name="description" content="景天管控平台官网，专注工业设备联网、智能管控与安全生产管理，提供远程监控、能效分析、告警联动与运维服务，助力制造企业数字化升级。">
+<meta name="keywords" content="景天管控平台,设备联网,智能管控,工业安全管控系统,远程监控平台">
+<meta name="author" content="景天管控平台">
+<meta property="og:title" content="景天管控平台官网">
+<meta property="og:description" content="景天管控平台，面向制造企业的设备联网与智能管控解决方案。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#0f5c6b;
+    --brand-2:#1a8a9c;
+    --brand-3:#7fd0d8;
+    --ink:#16232b;
+    --ink-2:#44555f;
+    --line:#d8e3e8;
+    --bg:#f5f9fa;
+    --card:#ffffff;
+    --warm:#c9772f;
+    --radius:14px;
+    --shadow:0 6px 24px rgba(15,92,107,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,1.6vw,17px);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover,a:focus{color:var(--brand-2)}
+  :focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:6px}
+  .wrap{width:min(1180px,92%);margin-inline:auto}
+  section{scroll-margin-top:84px}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(17px,2.2vw,21px);color:var(--brand);letter-spacing:.5px}
+  .logo .mark{
+    width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800;
+    box-shadow:0 4px 12px rgba(15,92,107,.28);
+  }
+  nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav a{
+    display:block;padding:8px 12px;border-radius:9px;color:var(--ink-2);font-size:.95rem;font-weight:600;
+    transition:background .2s,color .2s;
+  }
+  nav a:hover,nav a:focus{background:#e7f4f6;color:var(--brand)}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 18px;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer;
+    border:1px solid transparent;background:var(--brand);color:#fff;transition:transform .15s,box-shadow .2s,background .2s;
+  }
+  .btn:hover{background:var(--brand-2);box-shadow:0 6px 18px rgba(26,138,156,.30);transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+  .btn.ghost:hover{background:#eef7f8;box-shadow:none}
+  .btn.small{padding:7px 13px;font-size:.88rem}
+  .menu-toggle{
+    display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .menu-toggle span{display:block;width:20px;height:2px;background:var(--brand);border-radius:2px;transition:.25s}
+  .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(120deg,#0b4a56 0%,#0f5c6b 45%,#1a8a9c 100%);
+    color:#eaf7f9;
+    padding:clamp(46px,7vw,92px) 0 clamp(40px,6vw,80px);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 82% 18%,rgba(127,208,216,.34),transparent 52%),
+               radial-gradient(circle at 10% 88%,rgba(201,119,47,.20),transparent 48%);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center}
+  .hero .eyebrow{
+    display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.16);
+    font-size:.82rem;font-weight:700;letter-spacing:1px;margin-bottom:16px;border:1px solid rgba(255,255,255,.24)
+  }
+  .hero h1{font-size:clamp(26px,4.4vw,44px);line-height:1.28;margin:0 0 18px;font-weight:800;letter-spacing:.5px}
+  .hero p{font-size:clamp(15px,1.8vw,17.5px);color:#cfe9ed;margin:0 0 26px;max-width:56ch}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .btn{background:#fff;color:var(--brand)}
+  .hero .btn:hover{background:#e7f4f6;color:var(--brand)}
+  .hero .btn.outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .hero .btn.outline:hover{background:rgba(255,255,255,.14);color:#fff}
+  .hero-figure{border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(4,36,42,.42);border:1px solid rgba(255,255,255,.22)}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+  .hero-stats div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px}
+  .hero-stats strong{display:block;font-size:clamp(19px,2.6vw,26px);color:#fff;line-height:1.3}
+  .hero-stats span{font-size:.82rem;color:#bfe2e8}
+
+  /* Generic section */
+  .section{padding:clamp(44px,6vw,80px) 0}
+  .section.alt{background:#fff;border-block:1px solid var(--line)}
+  .kicker{color:var(--brand-2);font-weight:800;font-size:.86rem;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px}
+  h2{font-size:clamp(22px,3vw,32px);margin:0 0 14px;font-weight:800;letter-spacing:.4px}
+  h3{font-size:clamp(17px,2.1vw,20px);margin:0 0 10px;font-weight:750}
+  .lead{color:var(--ink-2);max-width:70ch;margin:0 0 30px}
+
+  /* Features grid */
+  .grid{display:grid;gap:20px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:0 1px 0 rgba(15,92,107,.03);
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-3)}
+  .card .icon{
+    width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(135deg,#e2f3f5,#c7e8ec);color:var(--brand);margin-bottom:14px;
+  }
+  .card p{margin:0;color:var(--ink-2);font-size:.96rem}
+  .card ul{margin:10px 0 0;padding-left:18px;color:var(--ink-2);font-size:.94rem}
+  .card li{margin-bottom:4px}
+
+  /* filter + list */
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{
+    padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    font-size:.88rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.2s;
+  }
+  .tag:hover{border-color:var(--brand-3);color:var(--brand)}
+  .tag[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .search{
+    display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:8px 14px;min-width:240px;flex:1 1 240px;max-width:380px;
+  }
+  .search input{border:0;outline:0;background:transparent;font-size:.95rem;width:100%;color:var(--ink);font-family:inherit}
+  .empty{color:var(--ink-2);padding:24px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+  .news-list{display:grid;gap:16px}
+  .news-item{
+    display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+    transition:box-shadow .2s,border-color .2s,transform .2s;
+  }
+  .news-item:hover{box-shadow:var(--shadow);border-color:var(--brand-3);transform:translateY(-3px)}
+  .news-item img{border-radius:10px;aspect-ratio:16/10;object-fit:cover;width:100%}
+  .news-meta{font-size:.82rem;color:var(--brand-2);font-weight:700;margin-bottom:6px;display:flex;gap:10px;flex-wrap:wrap}
+  .news-item p{margin:6px 0 0;color:var(--ink-2);font-size:.93rem}
+  .news-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:5px 12px;font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:.18s;font-family:inherit;
+  }
+  .chip:hover{border-color:var(--brand-3);color:var(--brand);background:#f2fafb}
+  .chip.active{background:#e7f4f6;border-color:var(--brand-3);color:var(--brand);font-weight:700}
+
+  /* process */
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;position:relative}
+  .step::before{
+    counter-increment:s;content:counter(s,decimal-leading-zero);
+    font-size:1.6rem;font-weight:800;color:var(--brand-3);line-height:1;display:block;margin-bottom:10px;
+  }
+  .step h3{margin-bottom:6px}
+  .step p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+  /* split blocks */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,48px);align-items:center}
+  .split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .split.reverse figure{order:2}
+  .checklist{list-style:none;padding:0;margin:16px 0 0}
+  .checklist li{position:relative;padding-left:28px;margin-bottom:10px;color:var(--ink-2)}
+  .checklist li::before{
+    content:"✓";position:absolute;left:0;top:0;color:#fff;background:var(--brand-2);
+    width:19px;height:19px;border-radius:50%;font-size:12px;display:grid;place-items:center;line-height:19px;
+  }
+
+  /* faq */
+  .faq{display:grid;gap:12px;max-width:900px;margin-inline:auto}
+  details.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px;transition:border-color .2s}
+  details.faq-item[open]{border-color:var(--brand-3);box-shadow:var(--shadow)}
+  details.faq-item summary{
+    cursor:pointer;list-style:none;padding:16px 0;font-weight:700;display:flex;justify-content:space-between;gap:14px;align-items:center;
+  }
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary::after{content:"＋";color:var(--brand-2);font-size:1.1rem;flex:0 0 auto}
+  details.faq-item[open] summary::after{content:"－"}
+  details.faq-item .faq-body{padding:0 0 16px;color:var(--ink-2);font-size:.95rem;border-top:1px solid var(--line);padding-top:12px;margin-top:0}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px}
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px;color:var(--ink-2)}
+  .field input,.field textarea,.field select{
+    width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;
+    font-family:inherit;color:var(--ink);background:#fbfdfd;transition:border-color .2s,box-shadow .2s;
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{
+    outline:0;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(26,138,156,.15);
+  }
+  .field textarea{resize:vertical;min-height:100px}
+  .form-note{font-size:.84rem;color:var(--ink-2);margin-top:10px}
+  .form-msg{display:none;margin-top:12px;padding:11px 14px;border-radius:10px;background:#e8f6ef;color:#1a6b46;font-size:.9rem;border:1px solid #bfe4d2}
+  .form-msg.show{display:block}
+  .info-card{background:linear-gradient(150deg,#0f5c6b,#1a8a9c);color:#e8f6f8;border-radius:var(--radius);padding:26px}
+  .info-card h3{color:#fff}
+  .info-card dl{margin:16px 0 0}
+  .info-card dt{font-size:.82rem;color:#b8dde3;font-weight:700;margin-top:14px}
+  .info-card dd{margin:2px 0 0;font-size:.98rem}
+
+  /* footer */
+  footer.site{background:#0d2a31;color:#a9c6cd;padding:44px 0 26px;margin-top:0}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
+  footer.site h4{color:#e6f4f6;font-size:.98rem;margin:0 0 12px;font-weight:750}
+  footer.site ul{list-style:none;padding:0;margin:0}
+  footer.site li{margin-bottom:8px;font-size:.9rem}
+  footer.site a{color:#a9c6cd}
+  footer.site a:hover{color:#fff;text-decoration:underline}
+  footer.site p{font-size:.9rem;line-height:1.8;margin:0}
+  .footer-bottom{
+    margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.84rem;color:#88a4ab;
+  }
+
+  /* floating */
+  .to-top{
+    position:fixed;right:18px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:18px;display:grid;place-items:center;
+    box-shadow:0 8px 22px rgba(15,92,107,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .to-top:hover{background:var(--brand-2)}
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);z-index:80;
+    background:#0d2a31;color:#e9f6f8;padding:11px 20px;border-radius:999px;font-size:.9rem;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.28s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal{
+    position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;
+    background:rgba(8,30,36,.55);opacity:0;pointer-events:none;transition:opacity .22s;
+  }
+  .modal.show{opacity:1;pointer-events:auto}
+  .modal-box{
+    background:#fff;border-radius:16px;padding:26px;max-width:520px;width:100%;
+    box-shadow:0 24px 60px rgba(0,0,0,.32);transform:translateY(12px);transition:transform .22s;
+  }
+  .modal.show .modal-box{transform:translateY(0)}
+  .modal-box h3{margin-bottom:10px}
+  .modal-box p{color:var(--ink-2);font-size:.94rem;margin:0 0 14px}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .grid.cols-3{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:0 12px 24px rgba(15,92,107,.12);display:none;padding:10px 4%}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:2px}
+    nav a{padding:12px 14px;font-size:1rem}
+    .menu-toggle{display:inline-flex}
+    .nav-actions .btn.ghost{display:none}
+    .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
+    .split.reverse figure{order:0}
+    .grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+    .news-item{grid-template-columns:1fr}
+    .news-item img{aspect-ratio:16/7}
+    .hero-stats{grid-template-columns:1fr;gap:10px}
+    .hero-stats div{display:flex;justify-content:space-between;align-items:center}
+    .hero-stats strong{margin:0;font-size:1.1rem}
+    .footer-grid{grid-template-columns:1fr}
+    .search{max-width:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="景天管控平台 首页">
+      <span class="mark" aria-hidden="true">景</span>
+      <span>景天管控平台</span>
+    </a>
+    <nav id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#capability">平台能力</a></li>
+        <li><a href="#scenarios">应用场景</a></li>
+        <li><a href="#process">交付流程</a></li>
+        <li><a href="#news">行业动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn ghost small" type="button" id="openDemo">预约演示</button>
+      <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">设备联网 · 智能管控 · 安全生产</span>
+        <h1 id="heroTitle">景天管控平台：让每一台设备都可感知、可管控、可追溯</h1>
+        <p>景天管控平台面向制造企业提供一站式设备联网与智能管控能力，整合数据采集、远程监控、能效分析与告警联动，帮助工厂把分散的设备资产纳入统一管控视图，降低停机与能耗成本，提升安全生产管理水平。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contact">获取管控方案</a>
+          <a class="btn outline" href="#capability">了解平台能力</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1200+</strong><span>接入网关与数据点位</span></div>
+          <div><strong>99.95%</strong><span>平台运行可用性</span></div>
+          <div><strong>7×24h</strong><span>运维响应支持</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=70" alt="工程师在监控中心查看景天管控平台的设备运行数据面板" loading="eager" width="900" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section alt" id="capability" aria-labelledby="capTitle">
+    <div class="wrap">
+      <p class="kicker">Platform Capability</p>
+      <h2 id="capTitle">景天管控平台的六大核心能力</h2>
+      <p class="lead">平台以统一的设备模型与数据底座为基础，将采集、监控、分析、告警、运维与管理串成闭环。企业可先上线基础联网与实时监控，再按需启用能耗分析、预测维护与安全分级管控，避免一次性投入过重。</p>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔗</div>
+          <h3>多协议设备联网</h3>
+          <p>兼容主流工业总线与物联网协议，支持新旧设备混合接入。网关即插即用，采集点位可按产线、工位、设备类型灵活编组，让景天管控平台在复杂现场快速落地。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📊</div>
+          <h3>实时监控与可视化</h3>
+          <p>以产线视图、设备卡片与趋势曲线呈现运行状态，关键参数一屏可见。支持自定义看板与班组视图，让管理者在办公室也能掌握现场实时节奏。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔔</div>
+          <h3>分级告警与联动</h3>
+          <p>按阈值、趋势与持续时长设置多级告警规则，触发短信、语音与企业消息通知，并可联动设备停机保护或工单派发，缩短异常发现到处置的时间差。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>能效分析与优化</h3>
+          <p>按设备、班次与产品维度统计电、气、水消耗，识别空转与异常峰值，输出可执行的节能建议，帮助企业在产量稳定的前提下压缩单位能耗。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛠️</div>
+          <h3>预测维护与工单</h3>
+          <p>基于运行时长、振动与温度等特征建立健康评分，提前提示维护窗口。移动端接收工单、上传处理记录，形成完整的设备运维档案。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛡️</div>
+          <h3>安全生产分级管控</h3>
+          <p>将设备状态、人员权限与作业票证关联，关键操作留痕可追溯。支持区域权限隔离与审计日志导出，满足企业安全管理与合规检查要求。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scenarios" aria-labelledby="sceneTitle">
+    <div class="wrap">
+      <p class="kicker">Scenarios</p>
+      <h2 id="sceneTitle">景天管控平台适配的典型应用场景</h2>
+      <p class="lead">不同制造场景对管控的侧重点不同。平台通过可配置的规则模板与看板组件，既服务大型工厂的集中管控，也适配中小型车间的轻量上线需求。</p>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>离散制造车间</h3>
+          <p>围绕机床、机械臂与检测设备建立联网监控，统计设备开动率、稼动率与工序节拍，快速定位瓶颈工位，为排产与调度提供数据依据。</p>
+          <ul>
+            <li>设备开停状态自动识别</li>
+            <li>换型与待机时长分类统计</li>
+            <li>异常停机原因在线登记</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>流程型产线</h3>
+          <p>对温度、压力、流量等关键工艺参数连续监测，通过趋势预警与联锁保护降低工艺波动风险，保障连续生产稳定运行。</p>
+          <ul>
+            <li>工艺参数越限分级预警</li>
+            <li>班组交接记录在线沉淀</li>
+            <li>批次质量追溯与回溯</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>多厂区集中管控</h3>
+          <p>支持多基地、多车间的组织树管理，集团层面统一查看设备健康度与能耗指标，各厂区保留独立的数据与权限边界。</p>
+          <ul>
+            <li>集团—厂区—产线多级视图</li>
+            <li>跨基地指标横向对比</li>
+            <li>统一账号与分级授权</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>设备后市场服务</h3>
+          <p>设备厂商可通过景天管控平台远程了解交付设备的运行状况，提前安排备件与巡检，为终端客户提供更主动的服务体验。</p>
+          <ul>
+            <li>远程工况查看与诊断</li>
+            <li>服务工单协同处理</li>
+            <li>设备档案长期留存</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="process" aria-labelledby="procTitle">
+    <div class="wrap">
+      <p class="kicker">Delivery Process</p>
+      <h2 id="procTitle">从现场勘察到稳定运行的四步交付</h2>
+      <p class="lead">景天管控平台采用标准化交付流程，每个阶段都有明确产出物与验收标准，帮助企业控制实施周期与改造风险。</p>
+      <div class="steps">
+        <article class="step">
+          <h3>现场勘察与需求梳理</h3>
+          <p>评估设备类型、接口条件与网络环境，确定采集点位清单和管控目标，输出实施方案与里程碑计划。</p>
+        </article>
+        <article class="step">
+          <h3>联网接入与数据治理</h3>
+          <p>部署网关并完成协议对接，统一设备编码与数据命名规范，校验采集完整性与时间同步精度。</p>
+        </article>
+        <article class="step">
+          <h3>看板配置与规则上线</h3>
+          <p>按班组和管理岗位配置视图看板，设定告警阈值、通知链路与工单流转规则，组织现场培训。</p>
+        </article>
+        <article class="step">
+          <h3>持续优化与运维支持</h3>
+          <p>定期复盘数据质量与告警有效性，优化规则与报表，提供远程运维与版本升级服务，保障长期稳定。</p>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:48px">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=70" alt="技术人员在车间现场为景天管控平台部署设备联网网关" loading="lazy" width="900" height="600">
+        </figure>
+        <div>
+          <h3>为什么企业选择景天管控平台</h3>
+          <p style="color:var(--ink-2)">很多企业在推进设备联网时遇到过“数据接进来了却用不起来”的困境。景天管控平台把数据质量校验、业务规则和多岗位看板放在同等重要的位置，让采集结果直接服务于生产决策。</p>
+          <ul class="checklist">
+            <li>轻量部署：支持边缘网关本地缓存，断网期间数据不丢失</li>
+            <li>开放接口：提供标准接口与数据导出，便于对接现有管理系统</li>
+            <li>安全可靠：传输加密、权限分级、操作留痕，满足审计要求</li>
+            <li>持续服务：本地化实施团队配合远程技术支持，缩短响应时间</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <p class="kicker">Insights</p>
+      <h2 id="newsTitle">管控平台资讯与选型建议</h2>
+      <p class="lead">围绕设备联网、智能管控与安全生产的实践观察，帮助企业在选型与落地过程中少走弯路。可使用下方标签筛选或输入关键词搜索。</p>
+
+      <div class="toolbar">
+        <div class="tags" role="group" aria-label="资讯分类筛选">
+          <button class="tag" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="tag" type="button" data-filter="选型" aria-pressed="false">选型建议</button>
+          <button class="tag" type="button" data-filter="安全" aria-pressed="false">安全生产</button>
+          <button class="tag" type="button" data-filter="能效" aria-pressed="false">能效管理</button>
+          <button class="tag" type="button" data-filter="运维" aria-pressed="false">运维实践</button>
+        </div>
+        <label class="search" for="newsSearch">
+          <span aria-hidden="true">🔍</span>
+          <input id="newsSearch" type="search" placeholder="输入关键词，如 告警、联网、能耗" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="news-list" id="newsList">
+        <article class="news-item" data-cat="选型" data-keywords="选型 评估 预算 设备联网 智能管控">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=70" alt="管理层在会议中讨论景天管控平台选型评估要点" loading="lazy" width="400" height="250">
+          <div>
+            <div class="news-meta"><span>选型建议</span><span>2026-11-26</span></div>
+            <h3>选型管控平台，先看数据能否支撑决策</h3>
+            <p>设备联网只是起点，真正决定平台价值的是数据能否被业务岗位使用。建议企业在评估时重点考察三点：采集点位覆盖率是否清晰、告警规则能否按工艺自定义、看板是否针对不同岗位设计。选型阶段邀请一线班组长参与演示，往往能提前发现规则设计与现场的落差，避免上线后反复调整。</p>
+            <div class="news-actions">
+              <button class="chip like" type="button" data-count="18" aria-pressed="false">👍 点赞 <span>18</span></button>
+              <button class="chip fav" type="button" aria-pressed="false">⭐ 收藏</button>
+              <button class="chip copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-cat="安全" data-keywords="安全 安全生产 告警 联锁 权限">
+          <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=400&q=70" alt="工厂安全管理看板展示景天管控平台的分级告警信息" loading="lazy" width="400" height="250">
+          <div>
+            <div class="news-meta"><span>安全生产</span><span>2026-11-18</span></div>
+            <h3>分级告警如何减少现场无效打扰</h3>
+            <p>告警不在多而在准。景天管控平台支持按严重程度、持续时长与关联设备数量设置复合条件，把真正需要人工介入的事件突出显示，而把瞬时抖动纳入趋势观察。实践表明，经过一轮规则清理，班组接收的有效告警占比可明显提升，现场对平台的信任度也随之增强。</p>
+            <div class="news-actions">
+              <button class="chip like" type="button" data-count="24" aria-pressed="false">👍 点赞 <span>24</span></button>
+              <button class="chip fav" type="button" aria-pressed="false">⭐ 收藏</button>
+              <button class="chip copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-cat="能效" data-keywords="能效 能耗 空转 节能 分析">
+          <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=400&q=70" alt="能源管理数据图表呈现设备能耗与能效分析结果" loading="lazy" width="400" height="250">
+          <div>
+            <div class="news-meta"><span>能效管理</span><span>2026-11-09</span></div>
+            <h3>用能效数据找出隐藏在待机里的成本</h3>
+            <p>不少车间的能耗浪费并不体现在高峰期，而是藏在班间待机与设备空转中。借助景天管控平台按班次与设备状态的交叉统计，可以清晰看到哪些设备在无料状态下仍保持高功率运行。针对这类情况调整启停策略或增加自动休眠，通常无需追加硬件投入即可获得可观的节能空间。</p>
+            <div class="news-actions">
+              <button class="chip like" type="button" data-count="12" aria-pressed="false">👍 点赞 <span>12</span></button>
+              <button class="chip fav" type="button" aria-pressed="false">⭐ 收藏</button>
+              <button class="chip copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-cat="运维" data-keywords="运维 工单 预测维护 巡检 档案">
+          <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=400&q=70" alt="维修人员通过移动终端接收景天管控平台派发的运维工单" loading="lazy" width="400" height="250">
+          <div>
+            <div class="news-meta"><span>运维实践</span><span>2026-10-30</span></div>
+            <h3>把设备档案从纸质台账搬到日常工单里</h3>
+            <p>设备档案只有在日常使用中不断更新才有意义。景天管控平台将巡检记录、维修工单与备件更换自动关联到设备档案，维修人员扫码即可查看历史处理方案。随着数据积累，重复故障的识别效率提升，新员工也可以依据历史记录完成基础判断，降低对个人经验的依赖。</p>
+            <div class="news-actions">
+              <button class="chip like" type="button" data-count="16" aria-pressed="false">👍 点赞 <span>16</span></button>
+              <button class="chip fav" type="button" aria-pressed="false">⭐ 收藏</button>
+              <button class="chip copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-item" data-cat="选型" data-keywords="选型 改造 新旧设备 协议 联网">
+          <img src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=400&q=70" alt="老旧机床加装采集模块实现与景天管控平台联网" loading="lazy" width="400" height="250">
+          <div>
+            <div class="news-meta"><span>选型建议</span><span>2026-10-21</span></div>
+            <h3>新旧设备混用场景的联网改造思路</h3>
+            <p>车间里往往同时存在已具备通信接口的新设备和只能读取信号的老设备。改造时不必追求一次性全覆盖，可优先选择对产能与安全影响最大的关键设备先行联网，通过采集模块或传感器补充必要信号。景天管控平台的设备模型允许不同来源的数据在同一视图中对齐，后续再逐步扩展覆盖范围。</p>
+            <div class="news-actions">
+              <button class="chip like" type="button" data-count="9" aria-pressed="false">👍 点赞 <span>9</span></button>
+              <button class="chip fav" type="button" aria-pressed="false">⭐ 收藏</button>
+              <button class="chip copy" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="newsEmpty" hidden>没有找到匹配的资讯，请更换关键词或选择其他分类。</div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <h2 id="faqTitle" style="text-align:center">关于景天管控平台的常见问题</h2>
+      <p class="lead" style="text-align:center;margin-inline:auto">以下问题整理了企业在接触设备联网与智能管控时最常提出的疑问。</p>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>景天管控平台适用于哪些规模的工厂？</summary>
+          <div class="faq-body">平台采用模块化设计，单车间可先上线基础联网与实时监控，多厂区场景再逐步启用集中视图与分级授权。无论是十几台设备的加工车间，还是跨基地的集团化工厂，都可以按当前需求选择功能范围。</div>
+        </details>
+        <details class="faq-item">
+          <summary>老旧设备没有通信接口，还能接入吗？</summary>
+          <div class="faq-body">可以通过加装采集网关、外接传感器或改造控制回路的方式获取关键信号。实施前会先做现场勘察，列出可采集点位与成本，优先覆盖对生产与安全影响最大的参数。</div>
+        </details>
+        <details class="faq-item">
+          <summary>网络中断时数据会丢失吗？</summary>
+          <div class="faq-body">边缘网关具备本地缓存能力，网络恢复后会自动补传断网期间的数据。对于关键告警，网关侧也支持本地规则判断，保证断网期间的基础保护仍然有效。</div>
+        </details>
+        <details class="faq-item">
+          <summary>平台能否与现有的管理系统对接？</summary>
+          <div class="faq-body">支持通过标准接口与数据导出进行对接，常见的生产计划、质量记录与备件管理等系统都可实现数据交换。具体对接方式会结合企业现有系统架构确定。</div>
+        </details>
+        <details class="faq-item">
+          <summary>实施周期通常需要多久？</summary>
+          <div class="faq-body">单车间试点项目一般在数周内完成从勘察到上线的全过程，具体取决于设备种类、接口条件与点位数量。多厂区推广会在试点验证后按计划分批推进。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2 id="contactTitle">与景天管控平台一起规划您的联网方案</h2>
+      <p class="lead">留下您的需求与联系方式，我们将安排方案顾问与您沟通，了解现场设备情况后给出分阶段实施建议。</p>
+      <div class="contact-grid">
+        <div class="form-card">
+          <form id="contactForm" novalidate>
+            <div class="field">
+              <label for="fname">姓名 / 称呼</label>
+              <input id="fname" name="name" type="text" placeholder="请输入您的姓名" required>
+            </div>
+            <div class="field">
+              <label for="fcompany">企业名称</label>
+              <input id="fcompany" name="company" type="text" placeholder="请输入企业或工厂名称">
+            </div>
+            <div class="field">
+              <label for="fphone">联系电话</label>
+              <input id="fphone" name="phone" type="tel" placeholder="便于顾问与您联系" required>
+            </div>
+            <div class="field">
+              <label for="ftopic">关注方向</label>
+              <select id="ftopic" name="topic">
+                <option>设备联网与实时监控</option>
+                <option>安全生产分级管控</option>
+                <option>能效分析与节能优化</option>
+                <option>预测维护与运维工单</option>
+                <option>多厂区集中管控</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fmsg">需求说明</label>
+              <textarea id="fmsg" name="message" placeholder="可简述设备类型、数量与希望解决的问题"></textarea>
+            </div>
+            <button class="btn" type="submit">提交需求</button>
+            <p class="form-note">提交即表示您同意我们仅将信息用于方案沟通，不会用于其他用途。</p>
+            <p class="form-msg" id="formMsg" role="status">已收到您的需求，方案顾问将在工作时间内与您联系。</p>
+          </form>
+        </div>
+        <aside class="info-card">
+          <h3>联系与支持</h3>
+          <dl>
+            <dt>服务热线</dt>
+            <dd>400-800-2026（工作日 9:00–18:00）</dd>
+            <dt>商务邮箱</dt>
+            <dd>hello@jingtian-ops.cn</dd>
+            <dt>实施与运维</dt>
+            <dd>覆盖华东、华南、华北多个服务区域，支持远程诊断与现场支持</dd>
+            <dt>资料获取</dt>
+            <dd>可索取平台功能说明与典型场景案例资料</dd>
+          </dl>
+          <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn small" type="button" id="openDemo2" style="background:#fff;color:#0f5c6b">预约演示</button>
+            <button class="btn small" type="button" id="copyContact" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)">复制联系邮箱</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#e6f4f6;margin-bottom:12px">
+          <span class="mark" aria-hidden="true">景</span>
+          <span>景天管控平台</span>
+        </div>
+        <p>景天管控平台专注于工业设备联网与智能管控，为企业提供设备监控、安全生产、能效分析与运维协同的一体化能力，助力制造现场实现稳定、透明、可持续的运行。</p>
+      </div>
+      <div>
+        <h4>平台能力</h4>
+        <ul>
+          <li><a href="#capability">设备联网接入</a></li>
+          <li><a href="#capability">实时监控看板</a></li>
+          <li><a href="#capability">分级告警联动</a></li>
+          <li><a href="#capability">能效分析优化</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>应用与支持</h4>
+        <ul>
+          <li><a href="#scenarios">离散制造车间</a></li>
+          <li><a href="#scenarios">流程型产线</a></li>
+          <li><a href="#process">交付流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资讯与联系</h4>
+        <ul>
+          <li><a href="#news">选型建议</a></li>
+          <li><a href="#news">运维实践</a></li>
+          <li><a href="#contact">预约演示</a></li>
+          <li><a href="mailto:hello@jingtian-ops.cn">hello@jingtian-ops.cn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 景天管控平台 · 保留所有权利</span>
+      <span>设备联网 · 智能管控 · 安全生产</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+  <div class="modal-box">
+    <h3 id="demoTitle">预约景天管控平台演示</h3>
+    <p>留下联系方式，我们将安排顾问结合您的车间设备情况，演示联网接入、看板查看与告警联动的完整流程。</p>
+    <div class="field">
+      <label for="demoPhone">联系电话</label>
+      <input id="demoPhone" type="tel" placeholder="请输入手机号或座机号">
+    </div>
+    <div class="field">
+      <label for="demoCompany">企业名称</label>
+      <input id="demoCompany" type="text" placeholder="选填">
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost small" type="button" id="closeModal">稍后再说</button>
+      <button class="btn small" type="button" id="submitDemo">提交预约</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "景天管控平台",
+      "url": "https://www.jingtian-ops.cn/",
+      "description": "景天管控平台官网，专注工业设备联网、智能管控与安全生产管理。",
+      "email": "hello@jingtian-ops.cn",
+      "telephone": "400-800-2026",
+      "areaServed": "CN"
+    },
+    {
+      "@type": "WebSite",
+      "name": "景天管控平台",
+      "url": "https://www.jingtian-ops.cn/",
+      "inLanguage": "zh-CN",
+      "description": "景天管控平台提供设备联网、远程监控、能效分析与告警联动等能力，助力制造企业智能管控与安全生产升级。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "景天管控平台适用于哪些规模的工厂？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "平台采用模块化设计，单车间可先上线基础联网与实时监控，多厂区场景再逐步启用集中视图与分级授权，适配不同规模的制造企业。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "网络中断时数据会丢失吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "边缘网关具备本地缓存能力，网络恢复后自动补传数据，关键告警在网关侧支持本地规则判断。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var nav = document.getElementById('mainNav');
+  var toggle = document.getElementById('menuToggle');
+
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var toast = document.getElementById('toast'), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  // filter + search
+  var tags = Array.prototype.slice.call(document.querySelectorAll('.tag'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.news-item'));
+  var search = document.getElementById('newsSearch');
+  var empty = document.getElementById('newsEmpty');
+  var currentFilter = 'all';
+
+  function apply(){
+    var q = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function(item){
+      var cat = item.getAttribute('data-cat');
+      var kw = (item.getAttribute('data-keywords') || '') + ' ' + item.textContent.toLowerCase();
+      var okCat = currentFilter === 'all' || cat === currentFilter;
+      var okQ = !q || kw.toLowerCase().indexOf(q) > -1;
+      var show = okCat && okQ;
+      item.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    empty.hidden = shown > 0;
+  }
+
+  tags.forEach(function(t){
+    t.addEventListener('click', function(){
+      tags.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      t.setAttribute('aria-pressed','true');
+      currentFilter = t.getAttribute('data-filter');
+      apply();
+    });
+  });
+  search.addEventListener('input', apply);
+
+  // like / fav
+  document.querySelectorAll('.news-item').forEach(function(item, idx){
+    var like = item.querySelector('.like');
+    var fav = item.querySelector('.fav');
+    var copy = item.querySelector('.copy');
+    if(like){
+      like.addEventListener('click', function(){
+        var base = parseInt(like.getAttribute('data-count'), 10);
+        var on = like.getAttribute('aria-pressed') === 'true';
+        var span = like.querySelector('span');
+        span.textContent = on ? base : base + 1;
+        like.setAttribute('aria-pressed', on ? 'false' : 'true');
+        like.classList.toggle('active', !on);
+        showToast(on ? '已取消点赞' : '感谢您的点赞');
+      });
+    }
+    if(fav){
+      fav.addEventListener('click', function(){
+        var on = fav.getAttribute('aria-pressed') === 'true';
+        fav.setAttribute('aria-pressed', on ? 'false' : 'true');
+        fav.classList.toggle('active', !on);
+        fav.textContent = on ? '⭐ 收藏' : '★ 已收藏';
+        showToast(on ? '已取消收藏' : '已加入收藏');
+      });
+    }
+    if(copy){
+      copy.addEventListener('click', function(){
+        var title = item.querySelector('h3').textContent;
+        var link = location.href.split('#')[0] + '#news-' + (idx + 1);
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(link).then(function(){
+            showToast('文章链接已复制：' + title.slice(0, 12) + '…');
+          }).catch(function(){ showToast('链接地址：' + link); });
+        } else {
+          showToast('链接地址：' + link);
+        }
+      });
+    }
+  });
+
+  // contact form
+  var form = document.getElementById('contactForm');
+  var formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fname');
+    var phone = document.getElementById('fphone');
+    if(!name.value.trim()){ name.focus(); showToast('请填写您的姓名'); return; }
+    if(!phone.value.trim()){ phone.focus(); showToast('请填写联系电话'); return; }
+    formMsg.classList.add('show');
+    showToast('需求已提交，感谢您的关注');
+    form.reset();
+  });
+
+  // modal
+  var modal = document.getElementById('demoModal');
+  function openModal(){ modal.classList.add('show'); document.getElementById('demoPhone').focus(); }
+  function closeModal(){ modal.classList.remove('show'); }
+  document.getElementById('openDemo').addEventListener('click', openModal);
+  document.getElementById('openDemo2').addEventListener('click', openModal);
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  document.getElementById('submitDemo').addEventListener('click', function(){
+    var p = document.getElementById('demoPhone');
+    if(!p.value.trim()){ p.focus(); showToast('请填写联系电话以便安排演示'); return; }
+    closeModal();
+    showToast('预约已提交，顾问将尽快与您确认演示时间');
+    p.value = '';
+  });
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  // copy contact
+  document.getElementById('copyContact').addEventListener('click', function(){
+    var mail = 'hello@jingtian-ops.cn';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(mail).then(function(){ showToast('已复制邮箱：' + mail); })
+        .catch(function(){ showToast('邮箱：' + mail); });
+    } else { showToast('邮箱：' + mail); }
+  });
+
+  // back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
